@@ -1,0 +1,6 @@
+# 单词复习素材 · 2026-11-29
+参考图为用户提供的 image(3).png 与 public/assets/shelf/prop-left-books-bottle.webp。
+候选图 prop-candle-books-1.webp、-2.webp、-3.webp 共用以下生成提示，均待选择。原始透明 PNG 存放在 _originals/candle-options.png。候选图不在部署目录。
+Transparent sprite sheet: three individual distinct candle-on-antique-books compositions in three equal columns, well separated by clear wide gutters. No background. Unlit short beeswax candle and brass candlestick on two leather books with delicate botanical twigs; NO FLAME (animated separately). Flat aligned base. Match uploaded preview and shelf prop, hand-painted gouache and ink storybook illustration, visible paper grain and soft brush texture, deep indigo and navy, muted teal, warm aged-parchment cream, antique gold line accents, slightly weathered edges, cozy and magical, painterly. No text, letters, logos, watermark, photorealism, 3D render, neon, modern objects, characters or brands. Landscape 3:1.
+正式界面暂用占位道具 prop-candle-books.webp，由 _originals/prop-candle-books.svg 栅格化，火苗、熄灭后的烟独立用 CSS 绘制。icon-speaker.svg 为手工矢量图标。
+card-parchment-large.webp、plaque-parchment-small.webp、button-paper-red.webp、button-paper-brown.webp、button-paper-green.webp 均为可替换的纹理占位。从现有书架羊皮纸取灰度纹理，重新配色并镜像拼接，原始 PNG 在 _originals 中。金角沿用书架文件。
