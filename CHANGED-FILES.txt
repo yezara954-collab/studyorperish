@@ -1,70 +1,43 @@
-docs/assets/Newspaper-u1VzOXn3.js
-docs/assets/exportImage-Bz0ON9xN.js
-docs/assets/index-DmYKuSMU.js
-docs/assets/index-Itos07Fs.css
-docs/assets/shelf/banner-parchment.webp
-docs/assets/shelf/bg-castle-moon.webp
-docs/assets/shelf/font-license.txt
-docs/assets/shelf/frame-corner-gold.svg
-docs/assets/shelf/frame-wood-tile.webp
-docs/assets/shelf/icon-cards.svg
-docs/assets/shelf/icon-notebook.svg
-docs/assets/shelf/icon-settings.svg
-docs/assets/shelf/icon-shelf.svg
-docs/assets/shelf/icon-words.svg
-docs/assets/shelf/icon-writing.svg
-docs/assets/shelf/night-grain.webp
-docs/assets/shelf/prop-left-books-bottle.webp
-docs/assets/shelf/prop-owl-letter.webp
-docs/assets/shelf/prop-right-quill-inkwell.webp
-docs/assets/shelf/serif-Bold.woff2
-docs/assets/shelf/serif-Regular.woff2
-docs/assets/shelf/sky-chart.svg
-docs/assets/shelf/spine-texture-blue.webp
-docs/assets/shelf/spine-texture-brown.webp
-docs/assets/shelf/spine-texture-green.webp
-docs/assets/shelf/spine-texture-maroon.webp
-docs/assets/shelf/spine-texture-olive.webp
-docs/assets/shelf/spine-texture-plum.webp
-docs/assets/shelf/spine-texture-slate.webp
-docs/assets/shelf/spine-texture-teal.webp
-docs/assets/shelf/tabbar-parchment.webp
-docs/assets/shelf/title-rule.svg
-docs/index.html
-docs/sw.js
-src/main.tsx
-src/i18n.ts
-src/tokens.css
-src/shelfDesign.css
-src/components/AppNavigation.tsx
-src/components/Bookshelf.tsx
-src/components/ShelfScene.tsx
-src/components/StyleGuide.tsx
-public/assets/shelf/frame-corner-gold.svg
-public/assets/shelf/serif-Regular.woff2
-public/assets/shelf/serif-Bold.woff2
-public/assets/shelf/bg-castle-moon.webp
-public/assets/shelf/spine-texture-maroon.webp
-public/assets/shelf/sky-chart.svg
-public/assets/shelf/icon-notebook.svg
-public/assets/shelf/banner-parchment.webp
-public/assets/shelf/icon-settings.svg
-public/assets/shelf/icon-shelf.svg
-public/assets/shelf/font-license.txt
-public/assets/shelf/tabbar-parchment.webp
-public/assets/shelf/icon-writing.svg
-public/assets/shelf/icon-cards.svg
-public/assets/shelf/spine-texture-teal.webp
-public/assets/shelf/prop-left-books-bottle.webp
-public/assets/shelf/icon-words.svg
-public/assets/shelf/frame-wood-tile.webp
-public/assets/shelf/spine-texture-blue.webp
-public/assets/shelf/spine-texture-olive.webp
-public/assets/shelf/spine-texture-plum.webp
-public/assets/shelf/title-rule.svg
-public/assets/shelf/night-grain.webp
-public/assets/shelf/spine-texture-brown.webp
-public/assets/shelf/spine-texture-slate.webp
-public/assets/shelf/spine-texture-green.webp
-public/assets/shelf/prop-right-quill-inkwell.webp
-public/assets/shelf/prop-owl-letter.webp
+assets/PROMPTS.md · 1526 bytes
+assets/_candidates/prop-candle-books-1.webp · 114600 bytes
+assets/_candidates/prop-candle-books-2.webp · 116044 bytes
+assets/_candidates/prop-candle-books-3.webp · 117888 bytes
+assets/_originals/button-paper-brown.png · 115205 bytes
+assets/_originals/button-paper-green.png · 115207 bytes
+assets/_originals/button-paper-red.png · 115205 bytes
+assets/_originals/candle-options.png · 3442698 bytes
+assets/_originals/card-parchment-large.png · 118503 bytes
+assets/_originals/plaque-parchment-small.png · 115344 bytes
+assets/_originals/prop-candle-books.png · 18523 bytes
+assets/_originals/prop-candle-books.svg · 713 bytes
+docs/assets/Newspaper-BiIeQ7UI.js · 45647 bytes
+docs/assets/exportImage-DsDmj9le.js · 15672 bytes
+docs/assets/index-Csn1Wyus.css · 145892 bytes
+docs/assets/index-Oq4aPiU2.js · 271031 bytes
+docs/assets/words/button-paper-brown.webp · 6746 bytes
+docs/assets/words/button-paper-green.webp · 7324 bytes
+docs/assets/words/button-paper-red.webp · 6980 bytes
+docs/assets/words/card-parchment-large.webp · 6666 bytes
+docs/assets/words/icon-speaker.svg · 222 bytes
+docs/assets/words/plaque-parchment-small.webp · 6952 bytes
+docs/assets/words/prop-candle-books.webp · 8348 bytes
+docs/index.html · 614 bytes
+docs/sw.js · 3613 bytes
+public/assets/words/button-paper-brown.webp · 6746 bytes
+public/assets/words/button-paper-green.webp · 7324 bytes
+public/assets/words/button-paper-red.webp · 6980 bytes
+public/assets/words/card-parchment-large.webp · 6666 bytes
+public/assets/words/icon-speaker.svg · 222 bytes
+public/assets/words/plaque-parchment-small.webp · 6952 bytes
+public/assets/words/prop-candle-books.webp · 8348 bytes
+src/components/Bookshelf.tsx · 19626 bytes
+src/components/BrowseWords.tsx · 4522 bytes
+src/components/Review.tsx · 13900 bytes
+src/components/ShelfScene.tsx · 1688 bytes
+src/components/StyleGuide.tsx · 1916 bytes
+src/components/TrashBin.tsx · 2530 bytes
+src/components/WordSpecimens.tsx · 1078 bytes
+src/i18n.ts · 44987 bytes
+src/main.tsx · 21236 bytes
+src/tokens.css · 32214 bytes
+src/words.css · 8360 bytes

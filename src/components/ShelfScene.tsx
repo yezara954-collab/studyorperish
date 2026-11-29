@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 export const shelfAsset = (name: string) => import.meta.env.BASE_URL + "assets/shelf/" + name;
 export const bindings = ["green","olive","blue","brown","plum","teal","maroon","slate"] as const;
-export function ShelfScene({meter}: {meter:boolean}) {
+export function NightScene({meter}: {meter:boolean}) {
   const scene = useRef<HTMLDivElement>(null);
   const output = useRef<HTMLOutputElement>(null);
   useEffect(() => {
@@ -20,10 +20,12 @@ export function ShelfScene({meter}: {meter:boolean}) {
     request=requestAnimationFrame(measure);
     return () => cancelAnimationFrame(request);
   },[meter]);
-  return <div ref={scene} className="shelf-scene" aria-hidden="true">
+  return <div ref={scene} className="night-scene" aria-hidden="true">
     <div className="shelf-sky">{Array.from({length:10},(_,i)=><i key={i} style={{left:(i*31%99)+"%",top:(i*17%89)+"%",animationDelay:-i*.93+"s"}}/>)}</div>
     <div className="shelf-castle"><i/></div>
-    <div className="shelf-owl"><span><i/><b/></span></div><div className="shelf-left-prop"/><div className="shelf-right-prop"/>
+    <i className="night-comet"/>
     {meter && <output ref={output} className="shelf-meter"/>}
   </div>;
 }
+
+export function ShelfScene(){return <div aria-hidden="true" className="shelf-scene"><div className="shelf-owl"><span><i/><b/></span></div><div className="shelf-left-prop"/><div className="shelf-right-prop"/></div>}

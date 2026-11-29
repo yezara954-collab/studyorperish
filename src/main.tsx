@@ -32,6 +32,8 @@ import { LocalBackup } from "./newspaper/LocalBackup";
 import { resetChinesePasses, editionsChangedEvent, listEditions, purgeDeletedEditions, seedEditions } from "./newspaper/storage";
 import "./style.css";
 import "./shelfDesign.css";
+import "./words.css";
+import {NightScene} from "./components/ShelfScene";
 import {StyleGuide} from "./components/StyleGuide";
 
 const dockLabels = {
@@ -128,6 +130,7 @@ function App() {
   };
   return (
     <ConfirmProvider t={t}>
+      <NightScene meter={prefs.performanceOverlay && !book && (view==="shelf" || view==="bin")}/>
       <FocusTimer
         t={t}
         lang={prefs.lang === "zh" ? "zh-CN" : "en-US"}
@@ -140,7 +143,7 @@ function App() {
         preference={prefs.focusPartner}
         selectPartner={(focusPartner) => setPrefs({ ...prefs, focusPartner })}
         reading={Boolean(book)}
-        header={<SiteMasthead {...menu} touch={touchTabs || (!book && view==="shelf")} />}
+        header={view==="bin" && !book ? null : <SiteMasthead {...menu} touch={touchTabs || (!book && view==="shelf")} />}
       >
         {book ? (
           <Reader
@@ -205,7 +208,7 @@ function App() {
           />
         )}
       </FocusTimer>
-      {(touchTabs || view==="shelf") && !book && <BottomNavigation {...menu} />}
+      {(touchTabs || view==="shelf" || view==="bin") && !book && <BottomNavigation {...menu} />}
       {modal && (
         <AppModal
           key={modal}

@@ -837,3 +837,10 @@
  --folio-primary:linear-gradient(#f3d798,#d9ad67);--folio-secondary:var(--folio-walnut);--folio-badge:var(--folio-gold);--folio-tooltip:var(--folio-ink);
  --folio-title:clamp(24px,3.2vw,50px);--folio-text:clamp(16px,1.5vw,24px);--folio-small:clamp(13px,1.32vw,20px);
 }
+:root{
+ --words-red:#673230;--words-brown:#6b4822;--words-green:#354c41;--words-light:#fff0d2;
+ --words-title:clamp(1.65rem,3.3vw,3.25rem);--words-term:clamp(2.6rem,5.6vw,5.6rem);
+ --words-space:clamp(8px,1.4dvh,18px);--words-corner:url('/assets/shelf/frame-corner-gold.svg');
+ --words-card:url('/assets/words/card-parchment-large.webp');--words-plaque:url('/assets/words/plaque-parchment-small.webp');
+ --words-red-paper:url('/assets/words/button-paper-red.webp');--words-brown-paper:url('/assets/words/button-paper-brown.webp');--words-green-paper:url('/assets/words/button-paper-green.webp');
+}

@@ -1,5 +1,9 @@
 import site from "./site.json";
 export const messages = {
+  wordsHint: ["← Forgot · ↑ Fuzzy · → Remembered","← 忘了 · ↑ 模糊 · → 记得"],
+  wordsEmpty: ["Words you toss into the Trash Bin will appear here.","读书时丢进垃圾桶的单词，会在这里等你复习。"],
+  wordsLess: ["Less","收起"],
+  wordsNext: ["Next review","下次复习"],
   styleGuide: ["Style guide","视觉样式指南"],
   guidePalette: ["Palette","色板"],
   guideControls: ["Controls and typography","控件与字号"],

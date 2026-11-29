@@ -271,7 +271,7 @@ export function Bookshelf({
 
   return (
     <main className="desk bookcase-desk">
-      <ShelfScene meter={prefs.performanceOverlay}/>
+      <ShelfScene/>
       <div className="bookcase-toolbar app-action-bar">
         <div className="bookcase-heading">
           <h1>{t("theBookshelf")}</h1>

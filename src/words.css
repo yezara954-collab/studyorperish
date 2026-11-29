@@ -1,0 +1,45 @@
+body::before,body:has(.bookcase-desk)::before{background-image:url('/assets/shelf/sky-chart.svg'),linear-gradient(140deg,transparent,var(--folio-night)),url('/assets/shelf/night-grain.webp');background-size:580px auto,cover,200px}
+.night-scene{position:fixed;inset:0;pointer-events:none;z-index:-1}.night-scene .shelf-castle{position:absolute;bottom:auto;right:0;top:env(safe-area-inset-top);height:28%;width:26%;background-size:contain;background-repeat:no-repeat;background-position:top right}
+body:has(.bookcase-desk) .night-scene .shelf-castle{height:19%;right:6%}
+.night-comet{position:absolute;top:5%;left:6%;width:13vw;height:3vw;transform:rotate(-18deg);border-top:var(--folio-rule);border-radius:60%;opacity:.65}
+body:has(.night-scene){isolation:isolate}.night-scene[data-paused=true] *,.night-scene[data-paused=true]~* .shelf-owl span,html[data-performance=true] .night-scene *{animation-play-state:paused}
+#root:has(.review-desk){--active-mast-space:0px;--nav-tabbar-height:clamp(58px,9dvh,100px);--nav-bottom-space:calc(var(--nav-tabbar-height) + env(safe-area-inset-bottom,0px))}
+.desk.review-desk{width:min(90%,1050px);max-inline-size:unset;margin:auto;padding: max(env(safe-area-inset-top),4dvh) 0 var(--words-space);font-family:var(--folio-serif);display:flex;flex-direction:column;gap:var(--words-space)}
+.desk.review-desk:not(:has(.review-browse)){height:calc(100dvh - var(--nav-bottom-space));min-height:0}
+.review-heading,.review-body,.review-browse{margin:0}
+.review-heading{flex-wrap:nowrap;gap:var(--words-space)}.review-heading h1{font:bold var(--words-title)/1 var(--folio-serif);color:var(--folio-paper)}
+.review-heading:before,.review-heading:after{content:"";height:8px;background:url('/assets/shelf/title-rule.svg') center/100% 100% no-repeat;width:4%}.review-heading:after{flex:1}.review-heading .review-mode{order:2}
+.review-mode,.review-reveal,.words-more,.review-filters :is(input,select),.review-word-actions button{background:var(--words-plaque) var(--folio-paper);color:var(--folio-ink);border:var(--folio-rule);box-shadow:var(--folio-bevel);font-family:var(--folio-serif)}
+.review-body{min-height:0;flex:1;display:flex;flex-direction:column;gap:var(--words-space)}
+.review-counters,.review-ratings{gap:clamp(5px,1.6vw,24px)}
+.review-counters>div,.review-face,.review-rating,.review-empty,.review-word-list li{position:relative;isolation:isolate;border:2px solid var(--folio-gold);border-radius:9px;background:var(--skin,var(--words-plaque)) var(--folio-paper);color:var(--folio-ink);box-shadow:var(--folio-bevel)}
+.review-counters>div:after,.review-face:after,.review-rating:after,.review-empty:after{content:"";position:absolute;inset:3px;pointer-events:none;background:var(--words-corner) left top/20px no-repeat;border:1px solid var(--folio-gold);border-radius:5px}
+.words-corners{position:absolute;inset:4px;pointer-events:none}.words-corners i{position:absolute;width:clamp(12px,2vw,32px);aspect-ratio:1;background:var(--words-corner) center/contain}.words-corners i:nth-child(1){right:0;transform:scaleX(-1)}.words-corners i:nth-child(2){bottom:0;transform:scaleY(-1)}.words-corners i:nth-child(3){bottom:0;right:0;transform:rotate(180deg)}
+.review-counters>div{padding:clamp(10px,1.7dvh,20px) clamp(10px,2vw,30px)}.review-counters dt{font-size:var(--folio-text);font-weight:bold}.review-counters dd{font:bold clamp(24px,4vw,52px)/1 var(--folio-serif)}
+.review-progress{color:var(--folio-paper);font:var(--folio-text) var(--folio-serif)}.review-progress progress{width:100%;height:3px;appearance:none;border:0;background:var(--folio-walnut)}.review-progress progress::-webkit-progress-bar{background:var(--folio-walnut)}.review-progress progress::-webkit-progress-value{background:var(--folio-gold)}
+.review-card{flex:1;min-height:0;transition:transform .17s ease-out,opacity .18s;animation:word-rise .2s ease-out}
+.review-card-turn{height:100%}.review-face,.review-empty{--skin:var(--words-card);padding:clamp(14px,3vw,44px)}
+.review-front h2{font:bold var(--words-term)/1.1 var(--folio-serif);max-width:94%;overflow-wrap:anywhere;z-index:1}.review-front h2[data-long=true]{font-size:clamp(1.6rem,3.9vw,4rem)}
+.review-pronounce{vertical-align:middle;min-width:44px;min-height:44px;display:inline-grid;place-items:center}.review-reveal{min-height:48px;padding-inline:1.4em;z-index:1}
+.word-candle{position:absolute;width:min(29%,290px);aspect-ratio:260/190;right:2%;bottom:3%;background:url('/assets/words/prop-candle-books.webp') center/contain no-repeat;pointer-events:none}
+.word-candle i{position:absolute;left:54%;bottom:85%;width:4%;height:12%;border-radius:80% 0 75% 50%;background:#e59d37;transform:rotate(-15deg);box-shadow:inset -2px -3px #ffdf95}
+.word-candle[data-lit=false] i{background:none;box-shadow:none;border-left:2px solid #75644c;animation:word-smoke 3s ease-out infinite}
+@keyframes word-smoke{to{transform:translate(4px,-9px) rotate(13deg);opacity:0}}
+.review-empty{display:grid;align-content:center;justify-items:center;flex:1;overflow:auto}.review-empty>*:not(.word-candle,.words-corners){position:relative;z-index:1}.review-empty .word-candle{width:min(18%,180px)}
+.review-back .review-answer{min-height:0;overflow:auto}.review-back blockquote,.review-word-list blockquote{font-style:italic}.words-more{min-height:44px;align-self:flex-end;padding-inline:1em}
+.words-hint{color:var(--folio-paper);text-align:center}.review-rating{color:var(--words-light);font-family:var(--folio-serif);padding:clamp(8px,1.4dvh,18px) 4px}.review-rating strong{font-size:clamp(15px,2vw,29px)}.review-rating span{font-size:var(--folio-small)}
+.review-rating[data-grade=forgot]{background:var(--words-red-paper) var(--words-red)}.review-rating[data-grade=fuzzy]{background:var(--words-brown-paper) var(--words-brown)}.review-rating[data-grade=remember]{background:var(--words-green-paper) var(--words-green)}
+.review-card[data-direction=forgot],.review-rating[data-grade=forgot]{--glow:#a34e48}.review-card[data-direction=fuzzy],.review-rating[data-grade=fuzzy]{--glow:#b48742}.review-card[data-direction=remember],.review-rating[data-grade=remember]{--glow:#6b976d}
+.review-card[data-direction]:before{content:"";position:absolute;inset:-4px;border:4px solid var(--glow);border-radius:10px}.review-rating[data-active=true]{outline:3px solid var(--glow);transform:translateY(-3px)}
+.review-card[data-leaving=true]{opacity:0}.review-card[data-leaving=true][data-direction=remember]{transform:translateX(34%) rotate(8deg)}.review-card[data-leaving=true][data-direction=forgot]{transform:translateX(-34%) rotate(-8deg)}.review-card[data-leaving=true][data-direction=fuzzy]{transform:translateY(-30%)}
+@keyframes word-rise{from{transform:translateY(12px);opacity:.25}}
+.review-word-list li details{width:100%}.review-word-list summary{cursor:pointer;min-height:46px;padding:8px}.review-word-list summary>*{margin-inline-end:1em}.review-word-list small{display:inline-block}.review-word-list summary i{color:var(--words-brown)}
+@media(max-width:600px){.desk.review-desk{width:94%;padding-top:max(2dvh,env(safe-area-inset-top))}.review-heading:before{display:none}.review-heading h1{font-size:clamp(21px,5.4vw,31px)}.review-counters dt{font-size:14px}.review-heading .review-mode{font-size:15px}.review-front .word-candle{width:24%}.review-ratings{gap:4px}.review-rating strong{font-size:clamp(13px,4vw,20px)}}
+html[data-performance=true] .review-card,html[data-performance=true] .word-candle i{animation:none}html[data-performance=true] .review-card[data-leaving=true]{transform:none}
+@media(prefers-reduced-motion:reduce){.night-scene *,.word-candle i,.review-card{animation:none!important}.review-card[data-leaving=true][data-direction]{transform:none}.review-card{transition:opacity .07s}}
+.word-specimens .review-card{height:240px}.word-specimens .review-empty{min-height:100px}.word-specimens{display:grid;gap:var(--words-space)}
+@media(prefers-reduced-motion:reduce){.review-card-turn{transition:none}}
+.review-card{position:relative}.review-card .review-card-turn{position:absolute;inset:0;block-size:auto;height:auto}
+.review-card[data-flipped=true] .review-card-turn{transform:translateY(-2px) rotateY(180deg)}
+@media(min-width:1000px){.desk.review-desk{padding-top:max(6.5dvh,env(safe-area-inset-top));padding-bottom:2.5dvh}}
+.review-card-turn>.review-face{position:absolute;inset:0;width:100%;height:100%}
