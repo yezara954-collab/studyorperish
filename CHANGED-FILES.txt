@@ -1,43 +1,58 @@
-assets/PROMPTS.md · 1526 bytes
-assets/_candidates/prop-candle-books-1.webp · 114600 bytes
-assets/_candidates/prop-candle-books-2.webp · 116044 bytes
-assets/_candidates/prop-candle-books-3.webp · 117888 bytes
-assets/_originals/button-paper-brown.png · 115205 bytes
-assets/_originals/button-paper-green.png · 115207 bytes
-assets/_originals/button-paper-red.png · 115205 bytes
-assets/_originals/candle-options.png · 3442698 bytes
-assets/_originals/card-parchment-large.png · 118503 bytes
-assets/_originals/plaque-parchment-small.png · 115344 bytes
-assets/_originals/prop-candle-books.png · 18523 bytes
-assets/_originals/prop-candle-books.svg · 713 bytes
-docs/assets/Newspaper-BiIeQ7UI.js · 45647 bytes
-docs/assets/exportImage-DsDmj9le.js · 15672 bytes
-docs/assets/index-Csn1Wyus.css · 145892 bytes
-docs/assets/index-Oq4aPiU2.js · 271031 bytes
-docs/assets/words/button-paper-brown.webp · 6746 bytes
-docs/assets/words/button-paper-green.webp · 7324 bytes
-docs/assets/words/button-paper-red.webp · 6980 bytes
-docs/assets/words/card-parchment-large.webp · 6666 bytes
-docs/assets/words/icon-speaker.svg · 222 bytes
-docs/assets/words/plaque-parchment-small.webp · 6952 bytes
-docs/assets/words/prop-candle-books.webp · 8348 bytes
-docs/index.html · 614 bytes
-docs/sw.js · 3613 bytes
-public/assets/words/button-paper-brown.webp · 6746 bytes
-public/assets/words/button-paper-green.webp · 7324 bytes
-public/assets/words/button-paper-red.webp · 6980 bytes
-public/assets/words/card-parchment-large.webp · 6666 bytes
-public/assets/words/icon-speaker.svg · 222 bytes
-public/assets/words/plaque-parchment-small.webp · 6952 bytes
-public/assets/words/prop-candle-books.webp · 8348 bytes
-src/components/Bookshelf.tsx · 19626 bytes
-src/components/BrowseWords.tsx · 4522 bytes
-src/components/Review.tsx · 13900 bytes
-src/components/ShelfScene.tsx · 1688 bytes
-src/components/StyleGuide.tsx · 1916 bytes
-src/components/TrashBin.tsx · 2530 bytes
-src/components/WordSpecimens.tsx · 1078 bytes
-src/i18n.ts · 44987 bytes
-src/main.tsx · 21236 bytes
-src/tokens.css · 32214 bytes
-src/words.css · 8360 bytes
+assets/PROMPTS.md  2570 B
+assets/_candidates/cover-emblem-castle-arch-1.webp  77138 B
+assets/_candidates/cover-emblem-castle-arch-2.webp  72754 B
+assets/_candidates/cover-emblem-castle-arch-3.webp  80838 B
+assets/_candidates/cover-leather-red-1.webp  52248 B
+assets/_candidates/cover-leather-red-2.webp  53332 B
+assets/_candidates/cover-leather-red-3.webp  58136 B
+assets/_candidates/desk-bg-green-1.webp  47956 B
+assets/_candidates/desk-bg-green-2.webp  48642 B
+assets/_candidates/desk-bg-green-3.webp  50226 B
+assets/_originals/cover-leather-red.png  114234 B
+assets/_originals/desk-bg-green.png  114235 B
+assets/_originals/notebook-atlas.png  3186599 B
+assets/_originals/page-parchment-left.png  115035 B
+assets/_originals/page-parchment-right.png  117130 B
+docs/assets/Newspaper-CwrGTEzm.js  45647 B
+docs/assets/exportImage-CXM5HeLg.js  15672 B
+docs/assets/index-BnAciVz7.js  274540 B
+docs/assets/index-ibwET0WH.css  153065 B
+docs/assets/notebook/corner-flowers-yellow-bl.svg  631 B
+docs/assets/notebook/corner-flowers-yellow-br.svg  631 B
+docs/assets/notebook/corner-vine-tl.svg  631 B
+docs/assets/notebook/cover-emblem-castle-arch.svg  843 B
+docs/assets/notebook/cover-laurel.svg  266 B
+docs/assets/notebook/cover-leather-red.webp  7292 B
+docs/assets/notebook/desk-bg-green.webp  7312 B
+docs/assets/notebook/page-parchment-left.webp  7220 B
+docs/assets/notebook/page-parchment-right.webp  7436 B
+docs/assets/notebook/prop-brass-clock.svg  344 B
+docs/assets/notebook/prop-lily.svg  631 B
+docs/assets/notebook/prop-stamp.svg  294 B
+docs/assets/notebook/prop-star-chart.svg  607 B
+docs/assets/notebook/ribbon-bookmark.svg  184 B
+docs/assets/notebook/rings-spiral-tile.svg  309 B
+docs/index.html  614 B
+docs/sw.js  4241 B
+public/assets/notebook/corner-flowers-yellow-bl.svg  631 B
+public/assets/notebook/corner-flowers-yellow-br.svg  631 B
+public/assets/notebook/corner-vine-tl.svg  631 B
+public/assets/notebook/cover-emblem-castle-arch.svg  843 B
+public/assets/notebook/cover-laurel.svg  266 B
+public/assets/notebook/cover-leather-red.webp  7292 B
+public/assets/notebook/desk-bg-green.webp  7312 B
+public/assets/notebook/page-parchment-left.webp  7220 B
+public/assets/notebook/page-parchment-right.webp  7436 B
+public/assets/notebook/prop-brass-clock.svg  344 B
+public/assets/notebook/prop-lily.svg  631 B
+public/assets/notebook/prop-stamp.svg  294 B
+public/assets/notebook/prop-star-chart.svg  607 B
+public/assets/notebook/ribbon-bookmark.svg  184 B
+public/assets/notebook/rings-spiral-tile.svg  309 B
+src/components/Notebook.tsx  22430 B
+src/components/ShelfScene.tsx  1798 B
+src/components/StyleGuide.tsx  3199 B
+src/components/notebook-art.css  6204 B
+src/i18n.ts  45349 B
+src/main.tsx  21338 B
+src/tokens.css  33208 B

@@ -130,7 +130,7 @@ function App() {
   };
   return (
     <ConfirmProvider t={t}>
-      <NightScene meter={prefs.performanceOverlay && !book && (view==="shelf" || view==="bin")}/>
+      <NightScene scene={!book && view==="notebook" ? "desk" : "night-window"} meter={prefs.performanceOverlay && !book && ["shelf","bin","notebook"].includes(view)}/>
       <FocusTimer
         t={t}
         lang={prefs.lang === "zh" ? "zh-CN" : "en-US"}
@@ -143,7 +143,7 @@ function App() {
         preference={prefs.focusPartner}
         selectPartner={(focusPartner) => setPrefs({ ...prefs, focusPartner })}
         reading={Boolean(book)}
-        header={view==="bin" && !book ? null : <SiteMasthead {...menu} touch={touchTabs || (!book && view==="shelf")} />}
+        header={view==="bin" && !book ? null : <SiteMasthead {...menu} touch={touchTabs || (!book && ["shelf","notebook"].includes(view))} />}
       >
         {book ? (
           <Reader
@@ -208,7 +208,7 @@ function App() {
           />
         )}
       </FocusTimer>
-      {(touchTabs || view==="shelf" || view==="bin") && !book && <BottomNavigation {...menu} />}
+      {(touchTabs || ["shelf","bin","notebook"].includes(view)) && !book && <BottomNavigation {...menu} />}
       {modal && (
         <AppModal
           key={modal}

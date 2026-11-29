@@ -844,3 +844,20 @@
  --words-card:url('/assets/words/card-parchment-large.webp');--words-plaque:url('/assets/words/plaque-parchment-small.webp');
  --words-red-paper:url('/assets/words/button-paper-red.webp');--words-brown-paper:url('/assets/words/button-paper-brown.webp');--words-green-paper:url('/assets/words/button-paper-green.webp');
 }
+
+:root{--journal-green:#2b3930;--journal-red:#672f2b;
+ --journal-desk:url('/assets/notebook/desk-bg-green.webp');
+ --journal-leather:url('/assets/notebook/cover-leather-red.webp');
+ --journal-emblem:url('/assets/notebook/cover-emblem-castle-arch.svg');
+ --journal-ribbon:url('/assets/notebook/ribbon-bookmark.svg');
+ --journal-rings:url('/assets/notebook/rings-spiral-tile.svg');
+ --journal-page-left:url('/assets/notebook/page-parchment-left.webp');
+ --journal-page-right:url('/assets/notebook/page-parchment-right.webp');
+ --journal-flowers-left:url('/assets/notebook/corner-flowers-yellow-bl.svg');
+ --journal-flowers-right:url('/assets/notebook/corner-flowers-yellow-br.svg');
+ --journal-clock:url('/assets/notebook/prop-brass-clock.svg');
+ --journal-chart:url('/assets/notebook/prop-star-chart.svg');
+ --journal-stamp:url('/assets/notebook/prop-stamp.svg');
+ --journal-lily:url('/assets/notebook/prop-lily.svg');
+ --journal-corner:url('/assets/notebook/../shelf/frame-corner-gold.svg');
+}

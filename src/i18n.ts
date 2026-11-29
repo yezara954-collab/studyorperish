@@ -577,6 +577,11 @@ export const messages = {
   inkMayShift: ["Ink may shift after a type size change.", "墨迹可能错位。"],
 
   notebook: ["Wow Notebook", "哇赛赛笔记本"],
+  notebookResume: ["Resume from bookmark", "从书签续读"],
+  notebookCoverCount: ["{count} highlights · {pages} pages", "{count} 条高光 · {pages} 页"],
+  notebookCoverEmpty: ["Your highlights will be written here.", "你的高光会写在这里。"],
+  notebookEditNote: ["Edit note", "编辑批注"],
+  notebookGoText: ["Go to text", "前往原文"],
   notebookSubtitle: ["Highlights from your reading.", "阅读时留下的高光。"],
   notebookOpen: ["Open notebook", "打开笔记本"],
   notebookClose: ["Close notebook", "合上笔记本"],
