@@ -578,6 +578,7 @@ export const messages = {
 
   notebook: ["Wow Notebook", "哇赛赛笔记本"],
   notebookResume: ["Resume from bookmark", "从书签续读"],
+  notebookCoverTitle: ["Wow Notebook", "哇哦笔记本"],
   notebookCoverCount: ["{count} highlights · {pages} pages", "{count} 条高光 · {pages} 页"],
   notebookCoverEmpty: ["Your highlights will be written here.", "你的高光会写在这里。"],
   notebookEditNote: ["Edit note", "编辑批注"],

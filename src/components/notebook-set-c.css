@@ -1,0 +1,171 @@
+:root {
+  --journal-emblem: url('/assets/notebook/cover-emblem-castle-arch.webp');
+  --journal-laurel: url('/assets/notebook/cover-laurel.webp');
+  --journal-ribbon: url('/assets/notebook/ribbon-bookmark.webp');
+  --journal-rings: url('/assets/notebook/rings-spiral-tile.webp');
+  --journal-flowers-left: url('/assets/notebook/corner-flowers-yellow-bl.webp');
+  --journal-flowers-right: url('/assets/notebook/corner-flowers-yellow-br.webp');
+}
+.night-scene[data-scene=desk] .desk-scene {
+  background: var(--journal-desk) center / cover no-repeat var(--journal-green);
+}
+
+.desk.notebook-desk {
+  width: min(94vw, 1120px, calc((100dvh - 172px) * 1.52));
+  --notebook-gap: clamp(7px, 1.4dvh, 14px);
+  --notebook-gutter: clamp(6px, 1vw, 13px);
+  --notebook-type: clamp(17px, 1.65vw, 23px);
+  --notebook-page-top: clamp(19px, 4dvh, 44px);
+  --notebook-page-bottom: clamp(56px, 9dvh, 92px);
+  --notebook-inner-left: clamp(51px, 4.4vw, 65px);
+  --notebook-inner-right: clamp(51px, 4vw, 61px);
+}
+.notebook-cover-stage { width: min(53cqh, 69vw, 390px); }
+.notebook-desk .notebook-props { display: none; }
+
+.notebook-desk .notebook-cover, .notebook-specimen .notebook-cover {
+  position: relative;
+  max-block-size: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--journal-leather) center / 100% 100% no-repeat;
+  box-shadow: none;
+}
+.notebook-cover .notebook-cover-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.notebook-cover-frame::after {
+  content: "";
+  position: absolute;
+  inset: 53% 16% 8% 20%;
+  background: var(--journal-laurel) center / contain no-repeat;
+  pointer-events: none;
+}
+.notebook-cover .notebook-cover-frame i {
+  position: absolute;
+  inset: 9% 16% 45% 20%;
+  width: auto;
+  height: auto;
+  background: var(--journal-emblem) center / contain no-repeat;
+}
+.notebook-cover .notebook-cover-frame strong {
+  position: absolute;
+  z-index: 1;
+  top: 55%;
+  left: 50%;
+  width: max-content;
+  max-width: 10ch;
+  transform: translateX(-45%);
+  font: 700 clamp(20px, 4.5cqh, 39px)/1.02 var(--folio-serif);
+  color: #f9de97;
+  background: linear-gradient(#fff0b6, #dcaa55 50%, #fff1ab 69%, #d6a35a);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  text-align: center;
+  overflow-wrap: normal;
+}
+.notebook-specimen .notebook-cover-frame strong { font-size: 17px; }
+.notebook-desk .notebook-resume {
+  right: 7%;
+  bottom: -6%;
+  inline-size: max(44px, 13%);
+  block-size: max(44px, 27%);
+  background: var(--journal-ribbon) center / contain no-repeat;
+  box-shadow: none;
+  border: 0;
+}
+.notebook-desk .notebook-cover-count { top: calc(100% + 17px); }
+
+.notebook-desk .notebook-page,
+.notebook-desk .notebook-spread[data-landscape=true] > section.notebook-page:first-of-type {
+  isolation: isolate;
+  border-color: transparent;
+  box-shadow: none;
+  background: var(--journal-page-right) center / 106% 106% no-repeat var(--folio-paper);
+}
+.notebook-desk .notebook-spread[data-landscape=true] > section.notebook-page:first-of-type {
+  background-image: var(--journal-page-left);
+}
+.notebook-desk .notebook-page-body { background: none; position: relative; z-index: 1; }
+.notebook-desk .notebook-page::before {
+  inset: auto 0 0 auto;
+  width: min(28%, 164px);
+  height: calc(var(--notebook-page-bottom) - 8px);
+}
+.notebook-desk .notebook-spread[data-landscape=true] > section.notebook-page:first-of-type::before {
+  left: 0;
+  right: auto;
+}
+.notebook-desk .notebook-spread::after {
+  inset-block: 2.5%;
+  left: -16px;
+  width: 61px;
+  background-size: 100% clamp(148px, 27dvh, 218px);
+}
+.notebook-desk .notebook-spread[data-landscape=true]::after {
+  left: 50%;
+  width: clamp(56px, 6vw, 76px);
+}
+.notebook-desk .notebook-ribbon {
+  background: var(--journal-ribbon) center / contain no-repeat;
+  width: 26px;
+  height: 63px;
+  clip-path: none;
+  z-index: 0;
+}
+.notebook-desk .notebook-toolbar :is(button, select),
+.notebook-desk .notebook-controls :is(button, input),
+.notebook-desk .notebook-edge {
+  min-width: 44px;
+  min-height: 44px;
+  color: #302317;
+  background: #f4deb1;
+  border-color: #a87d42;
+}
+/* Keep side hit targets out of the text column and remove the full-height opaque strip. */
+.notebook-desk .notebook-edge {
+  inset-block: 50% auto;
+  inline-size: 44px;
+  block-size: 44px;
+  transform: translateY(-50%);
+  font-size: 23px;
+  background: #f4deb1;
+}
+.notebook-desk .notebook-edge-left { inset-inline-start: 3px; }
+.notebook-desk .notebook-edge-right { inset-inline-end: 3px; }
+.notebook-desk :is(.notebook-controls, .notebook-toolbar) :disabled { opacity: 1; background: #d5bc8b; }
+.notebook-desk .notebook-controls input::placeholder { color: #53402d; opacity: 1; }
+.notebook-desk .notebook-controls output { color: #ffedc6; background: #263428; border-radius: 4px; padding: 2px 8px; }
+.notebook-desk :is(button, input, select):focus-visible { outline: 2px solid #9d631d; outline-offset: 2px; }
+.notebook-desk .notebook-page[data-turn=forward] { animation: notebook-turn-forward .5s ease-out; }
+.notebook-desk .notebook-page[data-turn=back] { animation: notebook-turn-back .5s ease-out; }
+html[data-performance=true] .notebook-desk .notebook-page[data-turn] { animation: journal-page-fade .16s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .notebook-desk .notebook-page[data-turn] { animation: journal-page-fade .16s ease-out; }
+}
+@keyframes journal-page-fade { from { opacity: .45; } to { opacity: 1; } }
+
+@media (orientation: portrait) {
+  .desk.notebook-desk { width: min(93vw, 670px); }
+}
+@media (max-width: 560px) {
+  .desk.notebook-desk {
+    width: 94vw;
+    --notebook-page-top: 16px;
+    --notebook-page-bottom: 24px;
+    --notebook-inner-left: 51px;
+    --notebook-inner-right: 51px;
+  }
+  .notebook-cover-stage { width: min(68vw, 51cqh); }
+  .notebook-cover .notebook-cover-frame strong { font-size: clamp(20px, 6vw, 29px); }
+  .notebook-desk .notebook-toolbar :is(button, select),
+  .notebook-desk .notebook-controls :is(button, input) { padding-inline: 7px; }
+}

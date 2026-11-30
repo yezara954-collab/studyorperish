@@ -29,3 +29,23 @@ A cozy small still-life for the lower-right corner of a card: one lit off-white 
 - C `prop-candle-books-gouache-c.webp` — Composition C: a slightly taller taper with an elegant old brass loop, richly weathered book covers, asymmetric tiny dried flowers and very delicate ink edges.
 
 2026-11-30 选定 A。正式路径为 `public/assets/words/prop-candle-books.webp` 与 `docs/assets/words/prop-candle-books.webp`，文件均为 185,912 B。熄灭状态裁去同一插画的火焰，保留烛芯并显示原有烟动画。
+
+
+## 笔记本 Set C · 2026-11-30
+
+上线图来自第一轮候选，不重新生成。提示词、原图与裁切参考随第一轮候选包保存。
+
+| 上线路径（assets/notebook） | 候选 | 字节 |
+| --- | --- | ---: |
+| desk-bg-green.webp | v1 | 199100 |
+| cover-leather-red.webp | v3 | 305192 |
+| cover-emblem-castle-arch.webp | v2 | 192518 |
+| cover-laurel.webp | v1 | 170122 |
+| ribbon-bookmark.webp | v2 | 27350 |
+| rings-spiral-tile.webp | v1 | 74258 |
+| page-parchment-left.webp | v2 | 230310 |
+| page-parchment-right.webp | v2 | 228718 |
+| corner-flowers-yellow-br.webp | v1 | 84682 |
+| corner-flowers-yellow-bl.webp | v1 | 84178 |
+
+右页与左下角花枝为镜像衍生。城堡徽章重新压缩至 200 KB 以下。其余候选继续保留在第一轮包的 `assets/_candidates/notebook/`。

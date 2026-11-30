@@ -23,6 +23,7 @@ import {
 import type { Library } from "../useLibrary";
 import "./notebook.css";
 import "./notebook-art.css";
+import "./notebook-set-c.css";
 
 type Props = Pick<
   Library,
@@ -133,7 +134,7 @@ export function Notebook(library: Props) {
             <div className="notebook-props" aria-hidden="true"><i/><i/><i/><i/></div>
             <button type="button" className="notebook-cover"
               disabled={!library.ready} onClick={() => change(true)} aria-label={t("notebookOpen")}>
-              <span className="notebook-cover-frame"><i/><strong>{t("notebook")}</strong></span>
+              <span className="notebook-cover-frame"><i/><strong>{t("notebookCoverTitle")}</strong></span>
             </button>
             <button className="notebook-resume" type="button" disabled={!library.ready}
               onClick={() => change(true, true)} aria-label={t("notebookResume")} title={t("notebookResume")} />
