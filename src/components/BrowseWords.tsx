@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import type { Translate } from "../i18n";
 import type { Word } from "../memory";
 import { PageControls } from "../navigation";
+import { Corners } from "./Review";
 import { reviewRules } from "../reviewSchedule";
 
 export function BrowseWords({
@@ -91,14 +92,24 @@ export function BrowseWords({
         <ul className="review-word-list">
           {pageWords.map((word) => (
             <li key={word.w}>
-              <details><summary>
-                <strong>{word.w}</strong>
-                <span><i aria-hidden="true">♨ </i>
-                  {word.review.mastered
-                    ? t("reviewMastered")
-                    : stageLabel(word.review.stage)}
-                </span>
-                <small>{t("wordsNext")} · {new Date(word.review.nextReviewAt).toLocaleString()}</small></summary><p>{word.entry?.[2] || t("noEntryInTheOfflineEdition")}</p>{word.example && <blockquote>{word.example}</blockquote>}
+              <Corners />
+              <details>
+                <summary>
+                  <strong>{word.w}</strong>
+                  <span className="review-stage">
+                    <span className="review-stage-flames" aria-hidden="true">
+                      {reviewRules.nodes.map((_, index) => (
+                        <i key={index} data-lit={index <= word.review.stage || word.review.mastered} />
+                      ))}
+                    </span>
+                    {word.review.mastered ? t("reviewMastered") : stageLabel(word.review.stage)}
+                  </span>
+                  <time dateTime={new Date(word.review.nextReviewAt).toISOString()}>
+                    {t("wordsNext")} · {new Date(word.review.nextReviewAt).toLocaleString()}
+                  </time>
+                </summary>
+                <p>{word.entry?.[2] || t("noEntryInTheOfflineEdition")}</p>
+                {word.example?.trim() && <blockquote>{word.example}</blockquote>}
               <div className="review-word-actions">
                 <button
                   type="button"
@@ -122,7 +133,8 @@ export function BrowseWords({
                 >
                   {t("reviewDelete")}
                 </button>
-              </div></details>
+              </div>
+              </details>
             </li>
           ))}
         </ul>
@@ -130,7 +142,7 @@ export function BrowseWords({
         <p>{t("reviewNoWords")}</p>
       )}
       {pages > 1 && (
-        <PageControls index={current} count={pages} setIndex={setPage} t={t} />
+        <PageControls index={current} count={pages} setIndex={setPage} t={(key) => key === "previous" && t(key) === "Previous" ? "Prev" : t(key)} />
       )}
     </section>
   );

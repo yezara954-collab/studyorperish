@@ -11,6 +11,7 @@ export const emptySession: Session = {
   remember: 0,
   mastered: 0,
 };
+let usedSwipe = false;
 const grades = ["forgot", "fuzzy", "remember"] as const;
 const labels = {
   forgot: "forgot",
@@ -135,7 +136,7 @@ export function Review({
           {complete && !limit && (
             <button
               type="button"
-              className="primary"
+              className="folio-primary"
               onClick={() => setSession(emptySession)}
             >
               {t("reviewContinue")}
@@ -178,16 +179,27 @@ export function ReviewCard({
   now: number;
   grade: (value: Grade) => void;
 }) {
+  const [hideHint, setHideHint] = useState(usedSwipe);
   const [expanded,setExpanded]=useState(false);
   const [direction,setDirection]=useState<Grade>();
   const [leaving,setLeaving]=useState(false);
   const card=useRef<HTMLDivElement>(null);
   const flight=useRef(0);
   useEffect(()=>()=>clearTimeout(flight.current),[]);
-  function commit(value:Grade){
-    if(flight.current || busy)return;
-    setDirection(value);setLeaving(true);
-    flight.current=window.setTimeout(()=>{flight.current=0;setLeaving(false);setDirection(undefined);grade(value)},reduced || matchMedia("(prefers-reduced-motion:reduce)").matches?70:185);
+  function commit(value: Grade, viaSwipe = false) {
+    if (flight.current || busy) return;
+    if (viaSwipe) {
+      usedSwipe = true;
+      setHideHint(true);
+    }
+    setDirection(value);
+    setLeaving(true);
+    flight.current = window.setTimeout(() => {
+      flight.current = 0;
+      grade(value);
+      setLeaving(false);
+      setDirection(undefined);
+    }, reduced || matchMedia("(prefers-reduced-motion: reduce)").matches ? 110 : 235);
   }
   const [flipped, setFlipped] = useState(false);
   const [audioError, setAudioError] = useState("");
@@ -227,6 +239,7 @@ export function ReviewCard({
     suppressTap.current = false;
     const target = e.target as Element;
     if (target.closest("button") || flipped && scrollable && target.closest(".review-answer")) return;
+    e.currentTarget.dataset.dragging = "true";
     drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
     if (!target.closest("button"))
       e.currentTarget.setPointerCapture(e.pointerId);
@@ -236,6 +249,7 @@ export function ReviewCard({
     const start = drag.current;
     if (!start || start.id !== e.pointerId) return;
     drag.current = null;
+    delete e.currentTarget.dataset.dragging;
     card.current?.style.removeProperty("transform");
     setDirection(undefined);
     const dx = e.clientX - start.x;
@@ -245,15 +259,22 @@ export function ReviewCard({
       Math.abs(dx) > Math.abs(dy) * 1.2
     ) {
       suppressTap.current = true;
-      commit(dx < 0 ? "forgot" : "remember");
+      commit(dx < 0 ? "forgot" : "remember", true);
     } else if (
       dy <= -reviewRules.swipeDistance &&
       Math.abs(dy) > Math.abs(dx) * 1.2
     ) {
       suppressTap.current = true;
-      commit("fuzzy");
+      commit("fuzzy", true);
     }
   }
+
+  const entries = [
+    { text: word.entry?.[2] || t("noEntryInTheOfflineEdition"), lang: word.entry?.[2] ? "en" : undefined },
+    ...(chinese && word.entry?.[3] ? [{ text: word.entry[3], lang: "zh" }] : []),
+  ];
+  const preview = previewDefinitions(entries);
+  const definitions = expanded ? entries : preview.lines;
 
   return (
     <>
@@ -282,8 +303,12 @@ export function ReviewCard({
             event.currentTarget.setPointerCapture(event.pointerId);
           }
         }}
-        onPointerCancel={() => {
-          drag.current = null; setDirection(undefined);card.current?.style.removeProperty("transform");
+        onLostPointerCapture={(event) => {
+          if (drag.current?.id !== event.pointerId) return;
+          drag.current = null;
+          delete event.currentTarget.dataset.dragging;
+          setDirection(undefined);
+          card.current?.style.removeProperty("transform");
         }}
         onClickCapture={(event) => {
           if (!suppressTap.current || !event.detail) return;
@@ -292,7 +317,7 @@ export function ReviewCard({
           event.stopPropagation();
         }}
         onClick={(event) => {
-          if (busy || (event.target as Element).closest("button")) return;
+          if (busy || leaving || (event.target as Element).closest("button")) return;
           if(!(event.target as Element).closest(".review-answer[data-scrollable=true]"))setFlipped(!flipped);
         }}
       >
@@ -318,7 +343,7 @@ export function ReviewCard({
             <button
               type="button"
               className="review-reveal"
-              disabled={busy}
+              disabled={busy || leaving}
               onClick={() => setFlipped(true)}
             >
               {t("revealAnswer")}
@@ -330,8 +355,8 @@ export function ReviewCard({
             aria-hidden={!flipped}
           >
             <Corners/><h2>{word.w} <button className="review-pronounce" onClick={pronounce} aria-label={t("reviewSpeakWord").replace("{word}",word.w)}><Speaker/></button></h2>
-            {word.entry?.[0] && (
-              <p className="review-phonetic">/{word.entry[0]}/ {word.entry[1]}</p>
+            {(word.entry?.[0] || word.entry?.[1]) && (
+              <p className="review-phonetic">{word.entry[0] && `/${word.entry[0]}/`} {word.entry[1]}</p>
             )}
             <div
               className="review-answer"
@@ -339,18 +364,17 @@ export function ReviewCard({
               data-scrollable={scrollable}
               tabIndex={flipped && scrollable ? 0 : undefined}
             >
-              <p className="review-definition">
-                {expanded ? word.entry?.[2] || t("noEntryInTheOfflineEdition") : clipped(word.entry?.[2] || t("noEntryInTheOfflineEdition"))}
-              </p>
-              {chinese && word.entry?.[3] && (
-                <p className="review-definition" lang="zh">
-                  {expanded ? word.entry[3] : clipped(word.entry[3])}
-                </p>
-              )}
-              {word.example && <blockquote>{word.example}</blockquote>}
+              {definitions.map(({ text, lang }, index) => (
+                <p className="review-definition" key={index} lang={lang}>{text}</p>
+              ))}
+              {word.example?.trim() && <blockquote>{word.example}</blockquote>}
               {word.source && <p className="review-source">{word.source}</p>}
             </div>
-            {(clipped(word.entry?.[2]||"")!==word.entry?.[2] && word.entry?.[2] || chinese && word.entry?.[3] && clipped(word.entry[3])!==word.entry[3]) && <button className="words-more" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{t(expanded?"wordsLess":"navMore")}</button>}
+            {preview.hidden && (
+              <button type="button" className="words-more" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+                {t(expanded ? "wordsLess" : "navMore")}
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -359,14 +383,14 @@ export function ReviewCard({
           {audioError}
         </p>
       )}
-      <small className="words-hint">{t("wordsHint")}</small><div className="review-ratings">
+      <small className="words-hint" data-used={hideHint}>{t("wordsHint")}</small><div className="review-ratings">
         {grades.map((value) => (
           <button
             type="button"
             className="review-rating"
             data-grade={value} data-active={direction===value}
             key={value}
-            disabled={busy}
+            disabled={busy || leaving}
             onClick={() => commit(value)}
           >
             <Corners/><strong>{t(labels[value])}</strong>
@@ -382,16 +406,29 @@ export function ReviewCard({
 
 function Speaker(){return <img src={import.meta.env.BASE_URL+"assets/words/icon-speaker.svg"} alt="" width="22" height="22"/>}
 export function Candle({lit}:{lit:boolean}){return <div className="word-candle" data-lit={lit} aria-hidden="true"><i/></div>}
-export function clipped(source:string){
- const counts=new Map<string,number>();const lines:string[]=[];let group="",hidden=false;
- for(const raw of source.split(/\n/)){
-   const line=raw.trim();if(!line)continue;
-   group=line.match(/^(n|v|vt|vi|adj|adv|a|s|r|prep|pron|conj)\.\s/i)?.[1]??group;
-   const count=counts.get(group)??0;counts.set(group,count+1);
-   if(count>=2 || lines.length>=3){hidden=true;continue}
-   const chars=Array.from(line);lines.push(chars.length>120?chars.slice(0,119).join("")+"…":line);
- }
- return lines.join("\n")+(hidden?" …":"");
+function previewDefinitions(entries: { text: string; lang?: string }[]) {
+  const counts = new Map<string, number>();
+  const lines: typeof entries = [];
+  let hidden = false;
+  for (const { text, lang } of entries) {
+    let part = "";
+    for (const raw of text.replaceAll("\\r\\n", "\n").replaceAll("\\n", "\n").split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line) continue;
+      part = line.match(/^(n|v|vt|vi|adj|adv|a|s|r|prep|pron|conj|int|art|num|aux|det|interj)\.\s/i)?.[1]?.toLowerCase() ?? part;
+      const group = part.replace(/^a$/, "adj").replace(/^r$/, "adv");
+      const count = counts.get(group) ?? 0;
+      if (count >= 2 || lines.length >= 3) {
+        hidden = true;
+        continue;
+      }
+      counts.set(group, count + 1);
+      const chars = Array.from(line);
+      hidden ||= chars.length > 120;
+      lines.push({ text: chars.length > 120 ? chars.slice(0, 119).join("") + "…" : line, lang });
+    }
+  }
+  return { lines, hidden };
 }
 
 export function Corners(){return <span className="words-corners" aria-hidden="true"><i/><i/><i/></span>}

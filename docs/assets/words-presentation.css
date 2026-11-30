@@ -1,0 +1,145 @@
+/* Words uses the shelf visual tokens and assets. */
+.desk.review-desk {
+  width: min(90%, 56.25rem);
+  --words-space: clamp(7px, 1.45dvh, 16px);
+  padding-block: max(env(safe-area-inset-top), 5.6dvh) var(--words-space);
+}
+.review-desk:not(:has(.review-browse)) { overflow: clip; overflow-clip-margin: 8px; }
+.review-heading h1 { flex: 0 1 auto; overflow-wrap: anywhere; }
+.review-heading::after { min-width: 16px; }
+.review-heading .review-mode { min-height: 48px; flex: none; }
+.review-counters > div { padding: clamp(8px, 1.65dvh, 17px) clamp(12px, 2vw, 26px); }
+.review-counters dt { line-height: 1.1; }
+.review-counters dd { margin-top: 5px; }
+.review-progress { gap: 2px 10px; }
+.review-progress progress { display: block; grid-column: 1 / -1; }
+.review-progress progress::-moz-progress-bar { background: var(--folio-gold); }
+.review-card {
+  touch-action: none;
+  perspective: 1300px;
+  transition: transform 235ms ease-out, opacity 235ms ease-out;
+  animation: words-rise 235ms ease-out;
+  min-block-size: 0;
+}
+.review-card[data-scrollable=true] { touch-action: auto; }
+.review-card[data-scrollable=true] .review-back :is(h2,.review-phonetic) { touch-action: none; }
+.review-card[data-scrollable=true] .review-answer { touch-action: pan-y; }
+.review-card[data-dragging=true] { transition-duration: 0ms; cursor: grabbing; }
+.review-card::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 3px solid var(--glow, transparent);
+  border-radius: 12px;
+  box-shadow: 0 0 10px var(--glow, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.review-card[data-direction]::before { opacity: 1; }
+.review-card[data-leaving=true][data-direction=forgot] { transform: translateX(-115%) rotate(-9deg); }
+.review-card[data-leaving=true][data-direction=remember] { transform: translateX(115%) rotate(9deg); }
+.review-card[data-leaving=true][data-direction=fuzzy] { transform: translateY(-110%); }
+@keyframes words-rise { from { transform: translateY(20px); opacity: .15; } }
+@keyframes words-fade { from { opacity: .2; } }
+.review-card-turn { transform-style: preserve-3d; transition: transform 310ms ease; }
+.review-card-turn > .review-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.review-card .review-front { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: clamp(8px, 2dvh, 22px); }
+.review-front h2 { width: 100%; margin: 0; text-align: center; hyphens: none; }
+.words-corners i:nth-child(1) { top: 0; }
+.words-corners i:nth-child(2) { left: 0; }
+.review-face .review-pronounce {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  min-width: 48px; min-height: 48px; padding: 0; border-radius: 50%;
+}
+/* The painted flame is built into the image. Clip just above the dark wick when extinguished. */
+.word-candle { aspect-ratio: 4 / 3; background: none; }
+.word-candle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('./words/prop-candle-books.webp') center / contain no-repeat;
+}
+.word-candle[data-lit=true] i { display: none; }
+.word-candle[data-lit=false]::before { clip-path: inset(24.15% 0 0); }
+.word-candle[data-lit=false] i {
+  left: 63.9%;
+  bottom: 75.85%;
+  z-index: 1;
+}
+.review-front .word-candle { width: min(27%, 230px); bottom: 5%; right: 3%; }
+.review-back { display: flex; flex-direction: column; gap: 4px; padding: clamp(12px, 2.3dvh, 25px) clamp(14px, 3vw, 36px); }
+.review-back h2 { margin: 0; padding-right: 54px; overflow-wrap: anywhere; line-height: 1.1; }
+.review-back :is(.review-phonetic, .review-source, .review-definition, blockquote) { margin: 0; }
+.review-back .review-answer { display: block; padding: 2px 4px; flex: 1; }
+.review-answer > * + * { margin-top: .35em !important; }
+.review-back .review-definition { white-space: pre-line; }
+.words-more { min-height: 44px; flex: none; }
+.words-hint { opacity: .83; transition: opacity 235ms; font-size: clamp(11px, 1.5vw, 15px); }
+.words-hint[data-used=true] { opacity: 0; }
+.review-rating {
+  color: #fff0d2;
+  border-radius: 6px 9px 6px 8px;
+  transition: transform 135ms ease, opacity 135ms ease;
+  min-height: 52px;
+}
+.review-rating[data-grade=fuzzy] {
+  background: linear-gradient(#2a16084d, #2a16084d), var(--words-brown-paper) var(--words-brown);
+}
+.review-rating:is([data-active=true], :focus-visible) { outline: 3px solid var(--glow); outline-offset: 1px; }
+.review-rating[data-active=true]:disabled { opacity: 1; }
+.review-audio-error { position: absolute; inset: auto 10% calc(var(--nav-bottom-space) + 10px); z-index: 3; background: var(--folio-paper); color: var(--folio-ink); padding: 8px; }
+.review-empty { text-align: center; padding: clamp(12px, 3dvh, 30px); }
+.review-empty h2 { margin-block: 0 .3em; }
+.review-empty .review-summary { margin-block: .4em; gap: clamp(6px, 2vw, 18px); }
+.review-browse .review-filters label {
+  background: var(--words-plaque) var(--folio-paper); color: var(--folio-ink);
+  padding: 8px; border: var(--folio-rule); border-radius: 7px;
+}
+.review-browse .review-filters :is(input,select) { max-width: 100%; }
+.review-browse .page-controls button { background: var(--words-plaque) var(--folio-paper); color: var(--folio-ink); border: var(--folio-rule); }
+.review-browse .page-controls output { color: var(--folio-paper); }
+.review-word-list li { padding: 4px 9px; }
+.review-word-list summary { color: var(--folio-ink); overflow-wrap: anywhere; }
+.review-word-list details p { white-space: pre-line; }
+.review-word-list time { display: inline-block; font-size: .84em; }
+.review-stage { display: inline-flex; align-items: center; gap: 6px; }
+.review-stage-flames { display: inline-flex; gap: 2px; }
+.review-stage-flames i { width: 6px; height: 9px; border: 1px solid #795627; border-radius: 70% 20% 60% 55%; transform: rotate(12deg); }
+.review-stage-flames i[data-lit=true] { background: #ae6d1b; }
+.word-specimens .review-card { flex: none; }
+.word-specimens .review-empty { min-height: 145px; }
+@media (orientation:portrait) {
+  .desk.review-desk { padding-top: max(env(safe-area-inset-top), 3dvh); }
+  .review-counters > div { padding-block: 10px; }
+  .review-desk .review-card { max-height: 54dvh; }
+}
+@media (max-width: 600px) {
+  .desk.review-desk { width: 94%; }
+  .review-heading .review-mode { min-height: 44px; padding-inline: 8px; }
+  .review-counters > div { padding-inline: 9px; }
+  .review-counters dt { font-size: clamp(12px, 3.5vw, 15px); }
+  .review-front .word-candle, .review-empty .word-candle { display: none; }
+  .review-front h2[data-long=true] { font-size: clamp(1.2rem, 6.6vw, 2rem); }
+  .review-empty .review-summary { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-height: 540px) and (orientation:landscape) {
+  .desk.review-desk { padding-top: max(4px, env(safe-area-inset-top)); --words-space: 4px; }
+  .review-heading h1 { font-size: 24px; }
+  .review-heading .review-mode { min-height: 32px; }
+  .review-counters > div { padding-block: 4px; }
+  .review-rating { padding-block: 4px; min-height: 42px; }
+  .review-counters dd { margin-top: 0; }
+}
+.review-card[data-reduced=true], html[data-performance=true] .review-card { animation: words-fade 110ms ease-out; transition: opacity 110ms linear; }
+.review-card[data-reduced=true][data-leaving=true][data-direction] { transform: none; }
+.review-card[data-reduced=true] .review-card-turn { transform: none; transition: none; }
+.review-card[data-reduced=true] .review-face[aria-hidden=true] { opacity: 0; }
+.review-card[data-reduced=true] .review-face[aria-hidden=false] { animation: words-fade 110ms ease-out; }
+.review-card[data-reduced=true] .review-back { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .review-card { animation: words-fade 110ms ease-out !important; transition: opacity 110ms linear; }
+  .review-card[data-leaving=true][data-direction], .review-card[data-flipped=true] .review-card-turn, .review-card .review-back { transform: none; }
+  .review-card .review-card-turn { transition: none; }
+  .review-card .review-face[aria-hidden=true] { opacity: 0; }
+  .review-card .review-face[aria-hidden=false] { animation: words-fade 110ms ease-out; }
+}

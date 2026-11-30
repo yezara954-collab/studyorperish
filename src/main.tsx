@@ -21,7 +21,7 @@ import { createRoot } from "react-dom/client";
 import { Reader } from "./reader";
 import { BottomNavigation, SiteMasthead, useTouchTabs } from "./components/AppNavigation";
 import { Bookshelf } from "./components/Bookshelf";
-import { TrashBin } from "./components/TrashBin";
+import { TrashBin, dueWordCount, useWordsClock } from "./components/TrashBin";
 import { useLibrary } from "./useLibrary";
 import { shelfRules } from "./bookshelfStorage";
 import { Cards } from "./cards/Cards";
@@ -33,6 +33,7 @@ import { resetChinesePasses, editionsChangedEvent, listEditions, purgeDeletedEdi
 import "./style.css";
 import "./shelfDesign.css";
 import "./words.css";
+import "./words-presentation.css";
 import {NightScene} from "./components/ShelfScene";
 import {StyleGuide} from "./components/StyleGuide";
 
@@ -122,10 +123,11 @@ function App() {
           saving: "importSaving",
         } as const)[importStatus.stage])
       : "";
+  const now = useWordsClock(bin, view === "bin" && !book);
   const menu = {
     t,
     active: modal === "settings" ? "settings" : view,
-    counts: { bin: bin.length, cards: unopened, newspaper: literaryCount },
+    counts: { bin: dueWordCount(bin, now), cards: unopened, newspaper: literaryCount },
     choose: (id: string) => id === "settings" ? setModal("settings") : nav(id),
   };
   return (
@@ -191,7 +193,7 @@ function App() {
         ) : view === "shelf" ? (
           <Bookshelf {...library} />
         ) : view === "bin" ? (
-          <TrashBin {...library} />
+          <TrashBin {...library} now={now} />
         ) : view === "notebook" ? (
           <Notebook {...library} />
         ) : (

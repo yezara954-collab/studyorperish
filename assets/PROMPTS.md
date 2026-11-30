@@ -10,3 +10,22 @@ card-parchment-large.webp、plaque-parchment-small.webp、button-paper-red.webp�
 候选：desk-bg-green、cover-leather-red、cover-emblem-castle-arch 各三个。
 A 3x3 contact sheet of nine independent square texture and icon samples, no gutters needed. Row 1: three alternatives of forest green antique writing desk texture, flat overhead edge to edge. Row 2: three variants of deep oxblood leather texture flat edge to edge. Row 3: three different gold foil embossed emblem designs of imaginary gothic castle inside a pointed arch, stars and laurel, isolated on transparent background. Hand painted gouache and ink storybook, warm antique gold, visible grain. Use only the notebook panels of the proposal as reference, and match existing parchment prop. No text letters logo or watermark. Exact equal grid, no labels.
 原始图：_originals/notebook-atlas.png。线上羊皮纸、深绿书桌、酒红皮面为书架纹理重新配色与镜像拼接的占位。其余 SVG 为手工占位插图和装订。
+
+
+## 单词卡蜡烛 · 2026-11-30
+
+参考图为本次对话的 `image.png`（单词卡右下角）和 `/assets/shelf/prop-left-books-bottle.webp`。三张 1200 × 900 透明 WebP 均为待选候选，占位用途，未接入正式页面。1448 × 1086 洋红底原图原样保存在 `_originals/`，文件名在候选名后加 `-magenta.png`。三个候选都包含画好的火焰。
+
+### 共同提示词
+
+Create one new isolated reusable game UI prop. First reference: use only the little candle-on-books in the lower-right of the big parchment card for its visual composition. Second reference: existing bookshelf asset, use as guide to painted paper texture, antique binding details, value and palette. Do not reproduce the UI, words, potion, letter, background, or watermark from any reference.
+Style: hand-painted gouache and ink storybook illustration, visible paper grain and soft brush texture inside the silhouette, deep indigo and navy night palette, muted teal, warm aged-parchment cream, antique gold line accents, slightly weathered edges, cozy and magical, painterly, cohesive with both references. No text, no letters, no logos, no watermark, no photorealism, no 3D render, no neon colors in the subject, no modern objects.
+A cozy small still-life for the lower-right corner of a card: one lit off-white beeswax candle with visible wick, wax drips and a warm golden flame, in a small handled antique brass chamberstick, resting on a compact stack of exactly two old leather-bound books (upper muted indigo with faint abstract antique gold ornaments, lower aged oxblood red) with a few delicate dried floral sprigs and tiny muted golden leaves curling around the base. Warm flame light on nearby objects, preserve a clean silhouette without a diffuse background glow or cast backdrop shadow. Three-quarter view with visible book spines and page edges. Leave padding at canvas edges; align base of books and sprigs to one flat horizontal baseline and keep full shapes inside the canvas with no cropped objects. All background pixels should be uniform pure chroma-key magenta #FF00FF, including gaps around thin twigs, no background texture, gradient, vignette or reflected magenta on the objects. Landscape 4:3, intended final canvas 1200×900. One composition only, no borders, no extra panels.
+
+### 构图指示
+
+- A `prop-candle-books-gouache-a.webp` — Composition A: closely match the first reference, candle just right of center, curled brass finger loop on the right, a loose sweep of sprigs to the left and fine warm gold linework.
+- B `prop-candle-books-gouache-b.webp` — Composition B: a slightly wider, lower silhouette, plumper chamberstick on a pair of staggered books, small sprigs to either side, heavily brushed textures.
+- C `prop-candle-books-gouache-c.webp` — Composition C: a slightly taller taper with an elegant old brass loop, richly weathered book covers, asymmetric tiny dried flowers and very delicate ink edges.
+
+2026-11-30 选定 A。正式路径为 `public/assets/words/prop-candle-books.webp` 与 `docs/assets/words/prop-candle-books.webp`，文件均为 185,912 B。熄灭状态裁去同一插画的火焰，保留烛芯并显示原有烟动画。

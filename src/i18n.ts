@@ -38,7 +38,7 @@ export const messages = {
   navNotebook: ["Notebook", "笔记本"],
   navReflections: ["Writing", "读后感"],
   navMore: ["More", "更多"],
-  navWordCount: ["{count} saved words", "{count} 个已存单词"],
+  navWordCount: ["{count} due words", "{count} 个到期单词"],
   literaryNav: ["I Am a Literary Giant", "我是大文豪"],
   literaryPublished: ["Published reflections", "已发布的读后感"],
   literaryFilter: ["Filter by book", "按书名筛选"],
